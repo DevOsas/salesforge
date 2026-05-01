@@ -1,6 +1,6 @@
-# BlueCall Systems Customer Retention Revenue Calculator
+# Salesforge Digital Agency Customer Retention Revenue Calculator
 
-This is a Node.js and Express app for BlueCall Systems that helps local businesses estimate how much extra revenue they could generate through stronger customer retention, better follow-up, and simple upsell campaigns.
+This is a Node.js and Express app for Salesforge Digital Agency that helps local businesses estimate how much extra revenue they could generate through stronger customer retention, better follow-up, and simple upsell campaigns.
 
 The app:
 

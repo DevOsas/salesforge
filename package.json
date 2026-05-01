@@ -1,19 +1,19 @@
 {
-  "name": "bluecall-retention-calculator",
+  "name": "salesforge-retention-calculator",
   "version": "1.0.0",
-  "description": "BlueCall Systems customer retention revenue calculator with PDF reporting and email delivery.",
+  "description": "Salesforge Digital Agency customer retention revenue calculator with PDF reporting and email delivery.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
   },
   "keywords": [
-    "bluecall",
+    "salesforge",
     "express",
     "calculator",
     "retention"
   ],
-  "author": "BlueCall Systems",
+  "author": "Salesforge Digital Agency",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",

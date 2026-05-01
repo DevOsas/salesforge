@@ -120,21 +120,21 @@ function buildAnalysis(data, results) {
 function buildEmailHtml(data, results) {
   return `
     <div style="font-family: Arial, sans-serif; color: #1f2937; line-height: 1.6;">
-      <div style="background: #1E3A8A; padding: 24px; color: white; border-radius: 16px 16px 0 0;">
-        <h1 style="margin: 0; font-size: 24px;">BlueCall Systems</h1>
-        <p style="margin: 8px 0 0; color: #dbeafe;">Customer Retention Revenue Report</p>
+      <div style="background: #0B0B0B; padding: 24px; color: white; border-radius: 16px 16px 0 0;">
+        <h1 style="margin: 0; font-size: 24px;">Salesforge Digital Agency</h1>
+        <p style="margin: 8px 0 0; color: #fecaca;">Customer Retention Revenue Report</p>
       </div>
       <div style="border: 1px solid #e5e7eb; border-top: 0; border-radius: 0 0 16px 16px; padding: 24px;">
         <p>Hi ${sanitizeText(data.contactName)},</p>
-        <p>Attached is your BlueCall Systems revenue opportunity report for <strong>${sanitizeText(data.businessName)}</strong>.</p>
+        <p>Attached is your Salesforge Digital Agency revenue opportunity report for <strong>${sanitizeText(data.businessName)}</strong>.</p>
         <div style="background: #f9fafb; border-radius: 12px; padding: 18px; margin: 20px 0;">
           <p style="margin: 0 0 8px;"><strong>Total monthly opportunity:</strong> ${formatCurrency(results.totalMonthlyOpportunity)}</p>
           <p style="margin: 0 0 8px;"><strong>Total yearly opportunity:</strong> ${formatCurrency(results.totalYearlyOpportunity)}</p>
           <p style="margin: 0;"><strong>Retention lift selected:</strong> ${sanitizeText(data.retentionImprovement)}%</p>
         </div>
         <p>When you're ready, book your strategy call here:</p>
-        <p><a href="${bookingLink}" style="color: #2563EB;">${bookingLink}</a></p>
-        <p style="margin-top: 24px;">BlueCall Systems</p>
+        <p><a href="${bookingLink}" style="color: #DC2626;">${bookingLink}</a></p>
+        <p style="margin-top: 24px;">Salesforge Digital Agency</p>
       </div>
     </div>
   `;
@@ -144,19 +144,19 @@ function buildEmailText(data, results) {
   return [
     `Hi ${data.contactName},`,
     "",
-    `Attached is your BlueCall Systems Customer Retention Revenue Report for ${data.businessName}.`,
+    `Attached is your Salesforge Digital Agency Customer Retention Revenue Report for ${data.businessName}.`,
     `Your estimated total monthly opportunity is ${formatCurrency(results.totalMonthlyOpportunity)}.`,
     `Your estimated total yearly opportunity is ${formatCurrency(results.totalYearlyOpportunity)}.`,
     "",
     `When you're ready, book your strategy call here: ${bookingLink}`,
     "",
-    "BlueCall Systems"
+    "Salesforge Digital Agency"
   ].join("\n");
 }
 
 function buildLeadPayload(data, results) {
   return {
-    source: "bluecall-retention-calculator",
+    source: "salesforge-retention-calculator",
     submittedAt: new Date().toISOString(),
     businessName: data.businessName,
     contactName: data.contactName,
@@ -192,9 +192,9 @@ function generatePdfBuffer(data, results) {
     doc.on("error", reject);
 
     const colors = {
-      primary: "#2563EB",
-      dark: "#1E3A8A",
-      orange: "#F97316",
+      primary: "#DC2626",
+      dark: "#0B0B0B",
+      orange: "#DC2626",
       light: "#F9FAFB",
       green: "#22C55E",
       text: "#1F2937",
@@ -265,8 +265,8 @@ function generatePdfBuffer(data, results) {
     };
 
     doc.rect(0, 0, pageWidth, 116).fill(colors.dark);
-    doc.fillColor("#FFFFFF").fontSize(24).text("BlueCall Systems", margin, 34);
-    doc.fontSize(12).fillColor("#DBEAFE").text("Customer Retention Revenue Report", margin, 68);
+    doc.fillColor("#FFFFFF").fontSize(24).text("Salesforge Digital Agency", margin, 34);
+    doc.fontSize(12).fillColor("#FECACA").text("Customer Retention Revenue Report", margin, 68);
     doc.fillColor(colors.orange).circle(pageWidth - margin - 18, 52, 18).fill();
     doc.fillColor("#FFFFFF").fontSize(10).text("ROI", pageWidth - margin - 27, 48, {
       width: 18,
@@ -320,7 +320,7 @@ function generatePdfBuffer(data, results) {
     ensureSpace(86);
     doc.roundedRect(margin, currentY, contentWidth, 72, 14).fill(colors.dark);
     doc.fillColor("#FFFFFF").fontSize(14).text("Ready to turn this opportunity into real revenue?", margin + 18, currentY + 16);
-    doc.fillColor("#BFDBFE").fontSize(10.5).text(bookingLink, margin + 18, currentY + 40, {
+    doc.fillColor("#FECACA").fontSize(10.5).text(bookingLink, margin + 18, currentY + 40, {
       width: contentWidth - 36,
       link: bookingLink,
       underline: true
@@ -670,12 +670,12 @@ app.post("/api/calculate", async (req, res) => {
 
     const emailPayload = {
       to: cleanData.email,
-      subject: `Your BlueCall Revenue Opportunity Report, ${cleanData.contactName}`,
+      subject: `Your Salesforge Revenue Opportunity Report, ${cleanData.contactName}`,
       text: buildEmailText(cleanData, results),
       html: buildEmailHtml(cleanData, results),
       attachments: [
         {
-          filename: "bluecall-revenue-report.pdf",
+          filename: "salesforge-revenue-report.pdf",
           content: pdfBuffer
         }
       ]
@@ -750,7 +750,7 @@ function logStartupStatus() {
   const emailStatus = getEmailStatus();
   const leadSyncStatus = getLeadSyncStatus();
 
-  console.log(`BlueCall app listening on http://localhost:${PORT}`);
+  console.log(`Salesforge app listening on http://localhost:${PORT}`);
 
   if (emailStatus.ready) {
     console.log(`Email status: configured for provider "${emailStatus.provider}".`);

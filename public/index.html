@@ -3,22 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.ico" />  
-    <title>BlueCall Systems | Revenue Potential Calculator</title>
+    <link rel="icon" type="image/svg+xml" href="salesforge-favicon.svg" />
+    <title>Salesforge Digital Agency | Revenue Potential Calculator</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              primary: "#2563EB",
-              darkblue: "#1E3A8A",
-              accent: "#F97316",
+              primary: "#DC2626",
+              darkblue: "#0B0B0B",
+              accent: "#DC2626",
               lightgray: "#F9FAFB",
               success: "#22C55E"
             },
             boxShadow: {
-              soft: "0 20px 60px rgba(30, 58, 138, 0.12)"
+              soft: "0 20px 60px rgba(11, 11, 11, 0.14)"
             }
           }
         }
@@ -26,13 +26,23 @@
     </script>
   </head>
   <body class="min-h-screen bg-slate-50 text-slate-900">
-    <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(37,99,235,0.14),_transparent_35%),linear-gradient(135deg,_#eff6ff,_#f8fafc_55%,_#fff7ed)]"></div>
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(220,38,38,0.14),_transparent_35%),linear-gradient(135deg,_#fff1f2,_#f8fafc_55%,_#ffffff)]"></div>
 
     <header class="px-6 py-6 lg:px-10">
       <div class="mx-auto flex max-w-6xl items-center justify-between">
         <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.25em] text-primary">BlueCall Systems</p>
-          <h1 class="mt-2 text-2xl font-bold text-darkblue lg:text-3xl">Customer Retention Revenue Calculator</h1>
+          <a href="/" class="inline-flex items-center gap-3">
+            <span class="relative inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-darkblue text-white shadow-sm">
+              <span class="absolute right-1.5 top-1.5 h-2.5 w-5 rotate-[-24deg] rounded-full bg-primary"></span>
+              <span class="relative text-xl font-black leading-none">S</span>
+              <span class="absolute bottom-2 h-1 w-7 rounded-full bg-primary"></span>
+            </span>
+            <span>
+              <span class="block text-xl font-black leading-none tracking-tight text-darkblue">Salesforge</span>
+              <span class="mt-1 block text-xs font-bold uppercase tracking-[0.22em] text-slate-500">Digital Agency</span>
+            </span>
+          </a>
+          <h1 class="mt-3 text-2xl font-bold text-darkblue lg:text-3xl">Customer Retention Revenue Calculator</h1>
         </div>
         <div class="hidden rounded-full bg-white/80 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm backdrop-blur md:block">
           Premium revenue planning for local businesses
@@ -44,28 +54,28 @@
       <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.05fr_0.95fr]">
         <section class="rounded-[32px] bg-darkblue p-8 text-white shadow-soft lg:p-10">
           <div class="max-w-xl">
-            <span class="inline-flex rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-blue-100 ring-1 ring-white/15">
+            <span class="inline-flex rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-red-100 ring-1 ring-white/15">
               Find the hidden revenue already inside your customer base
             </span>
             <h2 class="mt-6 text-4xl font-bold leading-tight lg:text-5xl">
-              See how much more revenue BlueCall Systems can help you unlock.
+              See how much more revenue Salesforge Digital Agency can help you unlock.
             </h2>
-            <p class="mt-5 text-lg leading-8 text-blue-100">
+            <p class="mt-5 text-lg leading-8 text-white/75">
               This simple calculator estimates what better follow-up, repeat purchase reminders, and upsell campaigns could mean for your business over the next 12 months.
             </p>
           </div>
 
           <div class="mt-10 grid gap-4 sm:grid-cols-3">
             <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/10">
-              <p class="text-sm text-blue-100">Retention Focus</p>
+              <p class="text-sm text-white/65">Retention Focus</p>
               <p class="mt-2 text-2xl font-semibold">10% to 30%</p>
             </div>
             <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/10">
-              <p class="text-sm text-blue-100">PDF Report</p>
+              <p class="text-sm text-white/65">PDF Report</p>
               <p class="mt-2 text-2xl font-semibold">Delivered by Email</p>
             </div>
             <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/10">
-              <p class="text-sm text-blue-100">Built For</p>
+              <p class="text-sm text-white/65">Built For</p>
               <p class="mt-2 text-2xl font-semibold">Local Businesses</p>
             </div>
           </div>
@@ -74,7 +84,7 @@
             <p class="text-sm font-semibold uppercase tracking-[0.25em] text-accent">What you’ll get</p>
             <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
               <li>A clear estimate of your monthly and yearly revenue opportunity</li>
-              <li>A professional PDF report branded for BlueCall Systems</li>
+              <li>A professional PDF report branded for Salesforge Digital Agency</li>
               <li>Practical next steps to improve repeat purchases and follow-up</li>
             </ul>
           </div>
@@ -157,7 +167,7 @@
             <button
               id="submitButton"
               type="submit"
-              class="w-full rounded-2xl bg-accent px-6 py-4 text-lg font-semibold text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:bg-orange-500 focus:outline-none focus:ring-4 focus:ring-orange-200"
+              class="w-full rounded-2xl bg-accent px-6 py-4 text-lg font-semibold text-white shadow-lg shadow-red-200 transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200"
             >
               Calculate My Revenue Potential
             </button>
